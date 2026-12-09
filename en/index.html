@@ -738,6 +738,18 @@
   footer { border-top: 2px solid var(--ink); font-family: var(--mono); }
   .readme ul.feats { margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 6px; }
   .readme ul.feats li::marker { color: var(--measure); }
+  #signalements { padding-top: 8px; }
+  #signalements h2.mini { font-size: 18px; margin: 0 0 4px; }
+  #signalements .lead-sm { font-size: 14px; margin: 0 0 10px; }
+  .issues-mini { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--line); font-size: 14px; }
+  .issues-mini li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .issues-mini a { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .issues-mini a:hover { color: var(--measure); }
+  .issues-mini span.t { color: var(--ink); }
+  .issues-mini span.t code { font-size: 12.5px; }
+  .issues-mini em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .issues-mini em.done { color: var(--pine); }
+  @media (max-width: 640px) { .issues-mini li { grid-template-columns: minmax(0, 1fr) auto; } .issues-mini li span.t { grid-column: 1 / -1; grid-row: 2; } }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1568,36 +1580,17 @@ dp.verify(...)
   </section>
 
   <section id="signalements">
-    <div class="sec-head">
-      <span class="label">Open issues</span>
-      <h2>Other reports</h2>
-    </div>
-    <p class="lead-sm">Other issues I opened, awaiting a reply from the maintainers.</p>
-    <ul class="issues">
-      <li class="issue">
-        <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Open</span>
-        <div>
-          <a class="issue-title" href="https://github.com/scipy/scipy/issues/26610" target="_blank" rel="noopener">BUG: signal.filtfilt: method="gust" gives different results with trailing zeros in a or b</a>
-          <small>scipy/scipy#26610 · opened by clement-basdevant</small>
-          <p><code>filtfilt(method="gust")</code> changes its output with trailing zeros in the coefficients.</p>
-        </div>
-      </li>
-      <li class="issue">
-        <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Open</span>
-        <div>
-          <a class="issue-title" href="https://github.com/scipy/scipy/issues/26417" target="_blank" rel="noopener">BUG: signal.tf2sos drops pure delays</a>
-          <small>scipy/scipy#26417 · opened by clement-basdevant</small>
-          <p><code>tf2sos</code> drops pure delays.</p>
-        </div>
-      </li>
-      <li class="issue">
-        <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Open</span>
-        <div>
-          <a class="issue-title" href="https://github.com/pytorch/audio/issues/4238" target="_blank" rel="noopener">deemphasis silently clamps output to [-1, 1], so it is not the inverse of preemphasis</a>
-          <small>pytorch/audio#4238 · opened by clement-basdevant</small>
-          <p><code>deemphasis</code> clips its output to [-1, 1].</p>
-        </div>
-      </li>
+    <h2 class="mini">Other reports</h2>
+    <p class="lead-sm">The other issues I opened, most recent first.</p>
+    <ul class="issues-mini">
+      <li><a href="https://github.com/scipy/scipy/issues/26980" target="_blank" rel="noopener">scipy#26980</a><span class="t"><code>decimate</code> drops the delay of a strictly proper <code>dlti</code></span><em>open</em></li>
+      <li><a href="https://github.com/scipy/scipy/issues/26968" target="_blank" rel="noopener">scipy#26968</a><span class="t"><code>upfirdn</code> crashes on a single-sample input (<code>reflect</code> modes)</span><em class="done">fixed · PR #26969</em></li>
+      <li><a href="https://github.com/scipy/scipy/issues/26832" target="_blank" rel="noopener">scipy#26832</a><span class="t"><code>decimate</code> routes real IIR <code>dlti</code> filters through <code>lfilter</code> instead of <code>sosfilt</code></span><em>open</em></li>
+      <li><a href="https://github.com/PyWavelets/pywt/issues/900" target="_blank" rel="noopener">pywt#900</a><span class="t">precision loss in the stored symlet and biorthogonal coefficients</span><em>open</em></li>
+      <li><a href="https://github.com/scipy/scipy/issues/26755" target="_blank" rel="noopener">scipy#26755</a><span class="t"><code>filtfilt(method="gust")</code> loses accuracy with poles close to zero</span><em>open</em></li>
+      <li><a href="https://github.com/scipy/scipy/issues/26610" target="_blank" rel="noopener">scipy#26610</a><span class="t"><code>filtfilt(method="gust")</code> depends on trailing zeros in the coefficients</span><em>open · my PR #26624 in review</em></li>
+      <li><a href="https://github.com/scipy/scipy/issues/26417" target="_blank" rel="noopener">scipy#26417</a><span class="t"><code>tf2sos</code> drops pure delays</span><em>open</em></li>
+      <li><a href="https://github.com/pytorch/audio/issues/4238" target="_blank" rel="noopener">audio#4238</a><span class="t"><code>deemphasis</code> clips its output to [-1, 1]</span><em>open</em></li>
     </ul>
   </section>
   </main>
