@@ -736,6 +736,8 @@
   .contact h2 { text-transform: uppercase; }
 
   footer { border-top: 2px solid var(--ink); font-family: var(--mono); }
+  .readme ul.feats { margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 6px; }
+  .readme ul.feats li::marker { color: var(--measure); }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -840,7 +842,7 @@
         <span class="label">Open source · 2026</span>
         <strong>dsp-props et une contribution fusionnée dans SciPy 2.0.0</strong>
         <p class="oss-card-p">Ma bibliothèque Python qui vérifie automatiquement les propriétés mathématiques d'un code de traitement du signal (linéarité, Parseval, inversibilité…), publiée sur PyPI et appliquée à 46 cibles réelles. Avec elle, j'ai trouvé un bug dans SciPy, et le correctif que j'ai écrit a été fusionné pour la version 2.0.0.</p>
-        <div class="oss-card-chips"><span>PyPI v0.1.2</span><span>PR #26415 fusionnée</span><span>Python · Hypothesis</span></div>
+        <div class="oss-card-chips"><span>PyPI v0.1.5</span><span>PR #26415 fusionnée</span><span>Python · Hypothesis</span></div>
         <span class="oss-card-cta">Voir mes contributions →</span>
       </div>
       <img class="oss-card-scipy" src="img/logo-scipy.svg" alt="SciPy">
@@ -1496,10 +1498,12 @@
       <div class="repo-body">
         <div class="readme">
           <h2>dsp-props : tests par propriétés pour le traitement du signal</h2>
-          <div class="shields"><span class="shield"><span>pypi</span><b>v0.1.2</b></span><span class="shield"><span>licence</span><b>BSD-3</b></span><span class="shield"><span>python</span><b>3.10 · 3.12 · 3.13</b></span><span class="shield"><span>statut</span><b>alpha</b></span><span class="shield"><span>tests</span><b>123</b></span><span class="shield"><span>mutants</span><b>31 / 31 détectés</b></span></div>
+          <div class="shields"><span class="shield"><span>pypi</span><b>v0.1.5</b></span><span class="shield"><span>licence</span><b>BSD-3</b></span><span class="shield"><span>python</span><b>3.10 · 3.12 · 3.13</b></span><span class="shield"><span>statut</span><b>alpha</b></span><span class="shield"><span>bugs connus</span><b>7 / 12 retrouvés</b></span><span class="shield"><span>mutants</span><b>31 / 31 détectés</b></span></div>
           <div class="install"><span class="p">$</span><code id="pip-cmd">pip install dsp-props</code><button type="button" data-copy="pip-cmd" data-label="Copier">Copier</button></div>
           <p>dsp-props est une bibliothèque Python open source dont je suis l'auteur. Au lieu de comparer la sortie d'un code à une référence avec une tolérance choisie à la main, elle vérifie des relations mathématiques qui doivent toujours tenir : linéarité, Parseval, théorème de décalage, inversibilité, causalité, invariance temporelle, invariance au découpage en blocs.</p>
           <p>Les signaux de test sont générés pour piéger le code : impulsions, sinusoïdes hors grille, tons proches de Nyquist, longueurs 1, 2 ou premières, amplitudes extrêmes, blocs vides. La tolérance est dérivée d'un modèle d'erreur numérique, et chaque échec est rapporté avec un contre-exemple minimal.</p>
+          <h3>Fonctionnalités</h3>
+          <ul class="feats"><li><b>Tolérances calibrées</b> (<code>dp.calibrate</code>) : l'erreur réelle est mesurée contre une référence en précision étendue, au lieu d'une tolérance fixée à la main.</li><li><b>Profil d'erreur CPU et GPU</b> : FFT de NumPy, PyTorch et CuPy comparées sur toutes les longueurs.</li><li><b>Code C</b> : une fonction C chargée via ctypes se teste comme une fonction Python.</li><li><b>Filtres complexes, entrées multicanal</b>, options tirées au hasard et entrées longues jusqu'à 65&nbsp;536 échantillons.</li></ul>
           <h3>Utilisation</h3>
           <pre class="code"><span class="c"># un décorateur par opérateur à tester, puis</span>
 dp.verify(...)
@@ -1524,12 +1528,12 @@ dp.verify(...)
           </div>
           <div>
             <h3>Version</h3>
-            <p><b>v0.1.2</b> <span class="pill green">dernière</span></p>
+            <p><b>v0.1.5</b> <span class="pill green">dernière</span></p>
             <small>Première publication : 0.1.0, le 14 octobre 2026</small>
           </div>
           <div>
             <h3>Qualité</h3>
-            <ul class="side-list"><li>123 tests internes</li><li>31 mutants injectés, tous détectés</li><li>CI sous Python 3.10, 3.12 et 3.13</li></ul>
+            <ul class="side-list"><li>31 mutants injectés, tous détectés</li><li>7 bugs historiques de SciPy et librosa retrouvés sur 12</li><li>701 mutants de scipy.signal évalués</li><li>CI sous Python 3.10, 3.12 et 3.13</li></ul>
           </div>
           <div>
             <h3>Appliquée à</h3>
@@ -1570,6 +1574,14 @@ dp.verify(...)
     </div>
     <p class="lead-sm">D'autres tickets que j'ai ouverts, en attente de réponse des mainteneurs.</p>
     <ul class="issues">
+      <li class="issue">
+        <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Ouvert</span>
+        <div>
+          <a class="issue-title" href="https://github.com/scipy/scipy/issues/26610" target="_blank" rel="noopener">BUG: signal.filtfilt: method="gust" gives different results with trailing zeros in a or b</a>
+          <small>scipy/scipy#26610 · ouvert par clement-basdevant</small>
+          <p><code>filtfilt(method="gust")</code> change de résultat selon les zéros en fin de coefficients.</p>
+        </div>
+      </li>
       <li class="issue">
         <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Ouvert</span>
         <div>

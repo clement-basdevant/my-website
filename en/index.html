@@ -736,6 +736,8 @@
   .contact h2 { text-transform: uppercase; }
 
   footer { border-top: 2px solid var(--ink); font-family: var(--mono); }
+  .readme ul.feats { margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 6px; }
+  .readme ul.feats li::marker { color: var(--measure); }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -840,7 +842,7 @@
         <span class="label">Open source · 2026</span>
         <strong>dsp-props and a contribution merged into SciPy 2.0.0</strong>
         <p class="oss-card-p">My Python library that automatically checks the mathematical properties of signal-processing code (linearity, Parseval, invertibility…), published on PyPI and applied to 46 real targets. With it, I found a bug in SciPy, and the fix I wrote was merged for version 2.0.0.</p>
-        <div class="oss-card-chips"><span>PyPI v0.1.2</span><span>PR #26415 merged</span><span>Python · Hypothesis</span></div>
+        <div class="oss-card-chips"><span>PyPI v0.1.5</span><span>PR #26415 merged</span><span>Python · Hypothesis</span></div>
         <span class="oss-card-cta">See my contributions →</span>
       </div>
       <img class="oss-card-scipy" src="../img/logo-scipy.svg" alt="SciPy">
@@ -1496,10 +1498,12 @@
       <div class="repo-body">
         <div class="readme">
           <h2>dsp-props: property-based testing for signal processing</h2>
-          <div class="shields"><span class="shield"><span>pypi</span><b>v0.1.2</b></span><span class="shield"><span>license</span><b>BSD-3</b></span><span class="shield"><span>python</span><b>3.10 · 3.12 · 3.13</b></span><span class="shield"><span>status</span><b>alpha</b></span><span class="shield"><span>tests</span><b>123</b></span><span class="shield"><span>mutants</span><b>31 / 31 caught</b></span></div>
+          <div class="shields"><span class="shield"><span>pypi</span><b>v0.1.5</b></span><span class="shield"><span>license</span><b>BSD-3</b></span><span class="shield"><span>python</span><b>3.10 · 3.12 · 3.13</b></span><span class="shield"><span>status</span><b>alpha</b></span><span class="shield"><span>known bugs</span><b>7 / 12 found</b></span><span class="shield"><span>mutants</span><b>31 / 31 caught</b></span></div>
           <div class="install"><span class="p">$</span><code id="pip-cmd">pip install dsp-props</code><button type="button" data-copy="pip-cmd" data-label="Copy">Copy</button></div>
           <p>dsp-props is an open-source Python library that I wrote. Instead of comparing a program's output with a reference under a hand-picked tolerance, it checks mathematical relations that must always hold: linearity, Parseval, the shift theorem, invertibility, causality, time invariance and invariance to block splitting.</p>
           <p>Test signals are generated to trap the code: impulses, off-grid sinusoids, tones close to Nyquist, lengths of 1, 2 or prime numbers, extreme amplitudes, empty blocks. The tolerance is derived from a numerical error model, and every failure is reported with a minimal counterexample.</p>
+          <h3>Features</h3>
+          <ul class="feats"><li><b>Calibrated tolerances</b> (<code>dp.calibrate</code>): the actual error is measured against an extended-precision reference, instead of a hand-picked tolerance.</li><li><b>CPU and GPU error profile</b>: the NumPy, PyTorch and CuPy FFTs compared over every length.</li><li><b>C code</b>: a C function loaded through ctypes is tested like a Python one.</li><li><b>Complex filters, multichannel inputs</b>, drawn options and long inputs up to 65,536 samples.</li></ul>
           <h3>Usage</h3>
           <pre class="code"><span class="c"># one decorator per operator under test, then</span>
 dp.verify(...)
@@ -1524,12 +1528,12 @@ dp.verify(...)
           </div>
           <div>
             <h3>Release</h3>
-            <p><b>v0.1.2</b> <span class="pill green">latest</span></p>
+            <p><b>v0.1.5</b> <span class="pill green">latest</span></p>
             <small>First release: 0.1.0, on 14 October 2026</small>
           </div>
           <div>
             <h3>Quality</h3>
-            <ul class="side-list"><li>123 internal tests</li><li>31 injected mutants, all caught</li><li>CI on Python 3.10, 3.12 and 3.13</li></ul>
+            <ul class="side-list"><li>31 injected mutants, all caught</li><li>7 of 12 historical SciPy and librosa bugs found again</li><li>701 scipy.signal mutants evaluated</li><li>CI on Python 3.10, 3.12 and 3.13</li></ul>
           </div>
           <div>
             <h3>Applied to</h3>
@@ -1570,6 +1574,14 @@ dp.verify(...)
     </div>
     <p class="lead-sm">Other issues I opened, awaiting a reply from the maintainers.</p>
     <ul class="issues">
+      <li class="issue">
+        <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Open</span>
+        <div>
+          <a class="issue-title" href="https://github.com/scipy/scipy/issues/26610" target="_blank" rel="noopener">BUG: signal.filtfilt: method="gust" gives different results with trailing zeros in a or b</a>
+          <small>scipy/scipy#26610 · opened by clement-basdevant</small>
+          <p><code>filtfilt(method="gust")</code> changes its output with trailing zeros in the coefficients.</p>
+        </div>
+      </li>
       <li class="issue">
         <span class="issue-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0z"/></svg>Open</span>
         <div>
