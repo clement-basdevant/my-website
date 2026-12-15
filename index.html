@@ -774,6 +774,15 @@
     .cer-year b { font-size: 46px; grid-row: span 2; }
     .cer-photos.one img { aspect-ratio: 4 / 3; object-position: 55% 30%; }
   }
+  #flylog { padding-top: 26px; }
+  .mini-proj { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 14px 18px; border: 2px solid var(--ink); border-radius: 3px; background: var(--surface); box-shadow: 3px 3px 0 var(--ink); }
+  .mini-proj .ico { font-size: 26px; line-height: 1; }
+  .mini-proj strong { font-family: var(--display); font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: .03em; }
+  .mini-proj p { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
+  .mini-proj nav { display: flex; gap: 12px; font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  .mini-proj nav a { color: var(--measure); font-weight: 700; text-decoration: none; }
+  .mini-proj nav a:hover { text-decoration: underline; }
+  @media (max-width: 640px) { .mini-proj { grid-template-columns: auto minmax(0, 1fr); } .mini-proj nav { grid-column: 1 / -1; } }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1616,6 +1625,14 @@ dp.verify(...)
       <li><a href="https://github.com/scipy/scipy/issues/26417" target="_blank" rel="noopener">scipy#26417</a><span class="t"><code>tf2sos</code> supprime les retards purs</span><em>ouvert</em></li>
       <li><a href="https://github.com/pytorch/audio/issues/4238" target="_blank" rel="noopener">audio#4238</a><span class="t"><code>deemphasis</code> écrête sa sortie à [-1, 1]</span><em>ouvert</em></li>
     </ul>
+  </section>
+  <section id="flylog">
+    <span class="label">Autre projet</span>
+    <div class="mini-proj">
+      <span class="ico" aria-hidden="true">🪂</span>
+      <div><strong>FlyLog</strong><p>Analyse de traces de vol libre au format IGC : thermiques, vent estimé, score, espaces aériens, carnet de vol. Python, qui tourne dans le navigateur avec Pyodide.</p></div>
+      <nav aria-label="FlyLog"><a href="https://clement-basdevant.github.io/flylog/" target="_blank" rel="noopener">Démo en ligne →</a><a href="https://github.com/clement-basdevant/flylog" target="_blank" rel="noopener">GitHub →</a></nav>
+    </div>
   </section>
   </main>
 
