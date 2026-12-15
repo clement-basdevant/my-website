@@ -754,6 +754,26 @@
   .ceremony-hero img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ink); border-radius: 3px; box-shadow: var(--hard); }
   .ceremony + .ceremony { margin-top: 18px; }
   @media (max-width: 640px) { .ceremony-hero img { aspect-ratio: 4 / 3; object-position: 55% 30%; } }
+  .ceremonies { margin-top: 34px; display: grid; gap: 18px; }
+  .cer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .cer-head strong { font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; letter-spacing: .02em; }
+  .cer { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; padding: 18px 0 18px 26px; border-left: 3px solid var(--ink); }
+  .cer::before { content: ""; position: absolute; left: -9px; top: 30px; width: 15px; height: 15px; background: var(--measure); border: 2px solid var(--ink); transform: rotate(45deg); }
+  .cer-year { display: grid; align-content: start; gap: 4px; }
+  .cer-year b { font-family: var(--display); font-weight: 900; font-size: 64px; line-height: .9; color: var(--measure); }
+  .cer-year span { font-family: var(--display); font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: .05em; }
+  .cer-year small { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .cer-photos { margin: 0; display: grid; gap: 8px; }
+  .cer-photos.four { grid-template-columns: 1fr 1fr; }
+  .cer-photos img { display: block; width: 100%; object-fit: cover; border: 2px solid var(--ink); border-radius: 3px; }
+  .cer-photos.one img { aspect-ratio: 16 / 10; object-position: 50% 30%; box-shadow: var(--hard); }
+  .cer-photos.four img { aspect-ratio: 16 / 10; }
+  @media (max-width: 700px) {
+    .cer { grid-template-columns: 1fr; gap: 12px; padding-left: 20px; }
+    .cer-year { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; }
+    .cer-year b { font-size: 46px; grid-row: span 2; }
+    .cer-photos.one img { aspect-ratio: 4 / 3; object-position: 55% 30%; }
+  }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1637,18 +1657,21 @@ dp.verify(...)
       </div>
       <img class="alumni-photo" src="img/seatech-alumni.webp" alt="Les membres de SeaTech Alumni en tenue de soirée devant le mur de logos SeaTech" loading="lazy">
     </div>
-    <div class="ceremony">
-      <span class="label">Cérémonie de fin d'études 2026 · organisateur et maître de cérémonie</span>
-      <figure class="ceremony-hero"><img src="img/ceremonie-2026.webp" alt="Sur l'estrade de l'amphithéâtre pendant la cérémonie de fin d'études 2026, devant les diplômés en toque" loading="lazy"></figure>
-    </div>
-    <div class="ceremony">
-      <span class="label">Cérémonie de fin d'études 2025</span>
-      <div class="ceremony-strip">
-        <img src="img/ceremonie-5.webp" alt="Clément au micro pendant la cérémonie de fin d'études" loading="lazy">
-        <img src="img/ceremonie-1.webp" alt="Les maîtres de cérémonie sur l'estrade de l'amphithéâtre" loading="lazy">
-        <img src="img/ceremonie-3.webp" alt="Clément aux côtés d'un jeune diplômé qui lit son discours" loading="lazy">
-        <img src="img/ceremonie-4.webp" alt="Clément félicite un diplômé en toque qui tient son diplôme" loading="lazy" style="object-position: 50% 12%">
-      </div>
+    <div class="ceremonies">
+      <div class="cer-head"><span class="label">Cérémonies de fin d'études</span><strong>2 éditions organisées et animées</strong></div>
+      <article class="cer">
+        <div class="cer-year"><b>2026</b><span>Ma 2<sup>e</sup> édition</span><small>Organisateur · maître de cérémonie</small></div>
+        <figure class="cer-photos one"><img src="img/ceremonie-2026.webp" alt="Sur l'estrade de l'amphithéâtre pendant la cérémonie de fin d'études 2026, devant les diplômés en toque" loading="lazy"></figure>
+      </article>
+      <article class="cer">
+        <div class="cer-year"><b>2025</b><span>Ma 1<sup>re</sup> édition</span><small>Organisateur · maître de cérémonie</small></div>
+        <div class="cer-photos four">
+          <img src="img/ceremonie-5.webp" alt="Clément au micro pendant la cérémonie de fin d'études 2025" loading="lazy">
+          <img src="img/ceremonie-1.webp" alt="Les maîtres de cérémonie sur l'estrade de l'amphithéâtre" loading="lazy">
+          <img src="img/ceremonie-3.webp" alt="Clément aux côtés d'un jeune diplômé qui lit son discours" loading="lazy">
+          <img src="img/ceremonie-4.webp" alt="Clément félicite un diplômé en toque qui tient son diplôme" loading="lazy" style="object-position: 50% 12%">
+        </div>
+      </article>
     </div>
   </section>
   <section id="benevolat" style="padding-top:56px">

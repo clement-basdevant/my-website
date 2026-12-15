@@ -754,6 +754,26 @@
   .ceremony-hero img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ink); border-radius: 3px; box-shadow: var(--hard); }
   .ceremony + .ceremony { margin-top: 18px; }
   @media (max-width: 640px) { .ceremony-hero img { aspect-ratio: 4 / 3; object-position: 55% 30%; } }
+  .ceremonies { margin-top: 34px; display: grid; gap: 18px; }
+  .cer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .cer-head strong { font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; letter-spacing: .02em; }
+  .cer { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; padding: 18px 0 18px 26px; border-left: 3px solid var(--ink); }
+  .cer::before { content: ""; position: absolute; left: -9px; top: 30px; width: 15px; height: 15px; background: var(--measure); border: 2px solid var(--ink); transform: rotate(45deg); }
+  .cer-year { display: grid; align-content: start; gap: 4px; }
+  .cer-year b { font-family: var(--display); font-weight: 900; font-size: 64px; line-height: .9; color: var(--measure); }
+  .cer-year span { font-family: var(--display); font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: .05em; }
+  .cer-year small { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .cer-photos { margin: 0; display: grid; gap: 8px; }
+  .cer-photos.four { grid-template-columns: 1fr 1fr; }
+  .cer-photos img { display: block; width: 100%; object-fit: cover; border: 2px solid var(--ink); border-radius: 3px; }
+  .cer-photos.one img { aspect-ratio: 16 / 10; object-position: 50% 30%; box-shadow: var(--hard); }
+  .cer-photos.four img { aspect-ratio: 16 / 10; }
+  @media (max-width: 700px) {
+    .cer { grid-template-columns: 1fr; gap: 12px; padding-left: 20px; }
+    .cer-year { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; }
+    .cer-year b { font-size: 46px; grid-row: span 2; }
+    .cer-photos.one img { aspect-ratio: 4 / 3; object-position: 55% 30%; }
+  }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1637,18 +1657,21 @@ dp.verify(...)
       </div>
       <img class="alumni-photo" src="../img/seatech-alumni.webp" alt="SeaTech Alumni members in evening dress in front of the SeaTech logo wall" loading="lazy">
     </div>
-    <div class="ceremony">
-      <span class="label">2026 graduation ceremony · organiser and master of ceremonies</span>
-      <figure class="ceremony-hero"><img src="../img/ceremonie-2026.webp" alt="On the lecture hall stage during the 2026 graduation ceremony, in front of graduates in mortarboards" loading="lazy"></figure>
-    </div>
-    <div class="ceremony">
-      <span class="label">2025 graduation ceremony</span>
-      <div class="ceremony-strip">
-        <img src="../img/ceremonie-5.webp" alt="Clément speaking at the graduation ceremony" loading="lazy">
-        <img src="../img/ceremonie-1.webp" alt="The masters of ceremonies on the lecture hall stage" loading="lazy">
-        <img src="../img/ceremonie-3.webp" alt="Clément next to a young graduate reading his speech" loading="lazy">
-        <img src="../img/ceremonie-4.webp" alt="Clément congratulating a graduate in a mortarboard holding his diploma" loading="lazy" style="object-position: 50% 12%">
-      </div>
+    <div class="ceremonies">
+      <div class="cer-head"><span class="label">Graduation ceremonies</span><strong>2 editions organised and hosted</strong></div>
+      <article class="cer">
+        <div class="cer-year"><b>2026</b><span>My 2<sup>nd</sup> edition</span><small>Organiser · master of ceremonies</small></div>
+        <figure class="cer-photos one"><img src="../img/ceremonie-2026.webp" alt="On the lecture hall stage during the 2026 graduation ceremony, in front of graduates in mortarboards" loading="lazy"></figure>
+      </article>
+      <article class="cer">
+        <div class="cer-year"><b>2025</b><span>My 1<sup>st</sup> edition</span><small>Organiser · master of ceremonies</small></div>
+        <div class="cer-photos four">
+          <img src="../img/ceremonie-5.webp" alt="Clément speaking at the 2025 graduation ceremony" loading="lazy">
+          <img src="../img/ceremonie-1.webp" alt="The masters of ceremonies on the lecture hall stage" loading="lazy">
+          <img src="../img/ceremonie-3.webp" alt="Clément next to a young graduate reading his speech" loading="lazy">
+          <img src="../img/ceremonie-4.webp" alt="Clément congratulating a graduate in a mortarboard holding his diploma" loading="lazy" style="object-position: 50% 12%">
+        </div>
+      </article>
     </div>
   </section>
   <section id="benevolat" style="padding-top:56px">
