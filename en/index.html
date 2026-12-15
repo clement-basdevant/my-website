@@ -783,6 +783,10 @@
   .mini-proj nav a { color: var(--measure); font-weight: 700; text-decoration: none; }
   .mini-proj nav a:hover { text-decoration: underline; }
   @media (max-width: 640px) { .mini-proj { grid-template-columns: auto minmax(0, 1fr); } .mini-proj nav { grid-column: 1 / -1; } }
+  .mini-proj.in-para { margin: 14px 0 26px; padding: 10px 16px; box-shadow: 2px 2px 0 var(--ink); }
+  .mini-proj.in-para .ico { font-size: 20px; }
+  .mini-proj.in-para strong { font-size: 16px; }
+  .mini-proj.in-para p { font-size: 13.5px; }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1460,6 +1464,11 @@
         <span class="co-logo syride">Syride</span>
         <div><span class="label">Flight log</span><strong>My flights</strong><span>GPS tracks on Syride →</span></div>
       </a>
+    </div>
+    <div class="mini-proj in-para">
+      <span class="ico" aria-hidden="true">🪂</span>
+      <div><strong>FlyLog</strong><p>My tool to analyse my IGC tracks: thermals, wind, score and a flight log synced with Syride.</p></div>
+      <nav aria-label="FlyLog"><a href="https://clement-basdevant.github.io/flylog/" target="_blank" rel="noopener">Try it →</a><a href="https://github.com/clement-basdevant/flylog" target="_blank" rel="noopener">GitHub →</a></nav>
     </div>
     <div class="icare">
       <figure class="big"><img src="../img/icare-vol.webp" alt="Clément paragliding in a red plane costume as the Little Prince, above the Grésivaudan valley" loading="lazy"><figcaption>In flight</figcaption></figure>
