@@ -750,6 +750,10 @@
   .issues-mini em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
   .issues-mini em.done { color: var(--pine); }
   @media (max-width: 640px) { .issues-mini li { grid-template-columns: minmax(0, 1fr) auto; } .issues-mini li span.t { grid-column: 1 / -1; grid-row: 2; } }
+  .ceremony-hero { margin: 0; }
+  .ceremony-hero img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ink); border-radius: 3px; box-shadow: var(--hard); }
+  .ceremony + .ceremony { margin-top: 18px; }
+  @media (max-width: 640px) { .ceremony-hero img { aspect-ratio: 4 / 3; object-position: 55% 30%; } }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1623,7 +1627,7 @@ dp.verify(...)
         <span class="label">My role</span>
         <ul>
           <li>Secretary of the association's board.</li>
-          <li>Master of ceremonies at the 2025 graduation ceremony, which the association organises every year.</li>
+          <li>Organised and hosted, as master of ceremonies, the graduation ceremony in 2025 and again in 2026; the association holds it every year.</li>
           <li>Organising SeaTech Alumni afterworks in Grenoble.</li>
         </ul>
         <div class="links">
@@ -1632,6 +1636,10 @@ dp.verify(...)
         </div>
       </div>
       <img class="alumni-photo" src="../img/seatech-alumni.webp" alt="SeaTech Alumni members in evening dress in front of the SeaTech logo wall" loading="lazy">
+    </div>
+    <div class="ceremony">
+      <span class="label">2026 graduation ceremony · organiser and master of ceremonies</span>
+      <figure class="ceremony-hero"><img src="../img/ceremonie-2026.webp" alt="On the lecture hall stage during the 2026 graduation ceremony, in front of graduates in mortarboards" loading="lazy"></figure>
     </div>
     <div class="ceremony">
       <span class="label">2025 graduation ceremony</span>

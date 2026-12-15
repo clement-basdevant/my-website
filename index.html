@@ -750,6 +750,10 @@
   .issues-mini em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
   .issues-mini em.done { color: var(--pine); }
   @media (max-width: 640px) { .issues-mini li { grid-template-columns: minmax(0, 1fr) auto; } .issues-mini li span.t { grid-column: 1 / -1; grid-row: 2; } }
+  .ceremony-hero { margin: 0; }
+  .ceremony-hero img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ink); border-radius: 3px; box-shadow: var(--hard); }
+  .ceremony + .ceremony { margin-top: 18px; }
+  @media (max-width: 640px) { .ceremony-hero img { aspect-ratio: 4 / 3; object-position: 55% 30%; } }
 </style>
 <style>
   html { -webkit-text-size-adjust: 100%; }
@@ -1623,7 +1627,7 @@ dp.verify(...)
         <span class="label">Mon rôle</span>
         <ul>
           <li>Secrétaire du bureau de l'association.</li>
-          <li>Maître de cérémonie lors de l'édition 2025 de la cérémonie de fin d'études, que l'association organise chaque année.</li>
+          <li>Organisation et animation, comme maître de cérémonie, de la cérémonie de fin d'études en 2025 puis en 2026 ; l'association l'organise chaque année.</li>
           <li>Organisation des afterworks SeaTech Alumni à Grenoble.</li>
         </ul>
         <div class="links">
@@ -1632,6 +1636,10 @@ dp.verify(...)
         </div>
       </div>
       <img class="alumni-photo" src="img/seatech-alumni.webp" alt="Les membres de SeaTech Alumni en tenue de soirée devant le mur de logos SeaTech" loading="lazy">
+    </div>
+    <div class="ceremony">
+      <span class="label">Cérémonie de fin d'études 2026 · organisateur et maître de cérémonie</span>
+      <figure class="ceremony-hero"><img src="img/ceremonie-2026.webp" alt="Sur l'estrade de l'amphithéâtre pendant la cérémonie de fin d'études 2026, devant les diplômés en toque" loading="lazy"></figure>
     </div>
     <div class="ceremony">
       <span class="label">Cérémonie de fin d'études 2025</span>
